@@ -8,7 +8,8 @@ gray = cv2.cvtColor(mask, cv2.COLOR_BGR2GRAY)
 ret, binary = cv2.threshold(gray, 40, 255, cv2.THRESH_BINARY)
 
 # find contours of two major blobs present in the mask
-im2,contours,hierarchy = cv2.findContours(binary, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+cnts = cv2.findContours(binary, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+contours = cnts[0] if len(cnts) == 2 else cnts[1]
 
 # draw the found contours on to source image
 for contour in contours:
@@ -18,7 +19,7 @@ for contour in contours:
 b,g,r = cv2.split(src)
 
 # add a constant to R channel to highlight the selected area in reed
-r = cv2.add(b, 30, dst = b, mask = binary, dtype = cv2.CV_8U)
+r = cv2.add(r, 30, dst = r, mask = binary, dtype = cv2.CV_8U)
 
 # merge the channels back together
 cv2.merge((b,g,r), src)

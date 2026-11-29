@@ -1,6 +1,9 @@
 import cv2
 import imutils
-from skimage.measure import compare_ssim
+try:
+    from skimage.metrics import structural_similarity as compare_ssim
+except ImportError:
+    from skimage.measure import compare_ssim
 
 #think about the data
 
@@ -36,7 +39,7 @@ thresh = cv2.threshold(diff, 0, 255,
 cnts = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL,
         cv2.CHAIN_APPROX_NONE) #chain approx none saves all points, not just vertices 
 #cnts = cnts[0] if imutils.is_cv2() else cnts[1]
-_, contours, _ = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_NONE) 
+contours = imutils.grab_contours(cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_NONE))
 #DO NOT DRAW BOUNDING BOXES.... DO INTENSITY
 #more change = more darker
 #cv2.imwrite("thresh_image.tif", thresh)
